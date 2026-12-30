@@ -4,7 +4,7 @@ Use this list to populate the "Search themes" field when setting up your Google 
 
 ```
 web development
-MERN stack developer
+Python & Django developer
 React developer
 JavaScript developer
 frontend developer
@@ -21,7 +21,7 @@ freelance web developer
 remote web development
 bangladesh web developer
 reactjs freelancer
-mern freelance developer
+django freelance developer
 responsive web design
 dynamic website development
 javascript freelancer
@@ -35,7 +35,7 @@ web app developer
 portfolio design service
 front end expert
 react portfolio
-mern portfolio
+django portfolio
 developer for hire
 hire web developer
 bangladesh software developer

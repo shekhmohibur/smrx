@@ -4,7 +4,6 @@ export { SectionHeading } from "./SectionHeading";
 export { LivePreviewModal } from "./LivePreviewModal";
 export { HeroSection } from "./HeroSection";
 export { AboutSection } from "./AboutSection";
-export { VideoResumeSection } from "./VideoResumeSection";
 export { SkillsSection } from "./SkillsSection";
 export { ProjectsSection } from "./ProjectsSection";
 export { GitHubSection } from "./GitHubSection";

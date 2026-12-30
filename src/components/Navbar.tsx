@@ -29,7 +29,7 @@ export const Navbar = () => {
           SMR
         </motion.div>
         <div className="hidden md:flex gap-8 text-sm font-medium text-neutral-400">
-          {["About", "Video Resume", "Skills", "Projects", "Contact"].map(
+          {["About", "Skills", "Projects", "Contact"].map(
             (item) => (
               <a
                 key={item}

@@ -58,7 +58,7 @@
 ### 1. **Google Search Console** (PRIORITY 1)
 
 - [ ] Go to https://search.google.com/search-console
-- [ ] Add property: `https://mohibur.trivora.top/`
+- [ ] Add property: `https://smrx.vercel.app/`
 - [ ] Verify ownership (Choose method: DNS or HTML file)
 - [ ] Once verified, submit sitemap.xml
 - [ ] Monitor crawl errors and search performance
@@ -111,7 +111,7 @@ Example alt text:
 
 In Google Search Console:
 
-- [ ] Inspect URL: https://mohibur.trivora.top/
+- [ ] Inspect URL: https://smrx.vercel.app/
 - [ ] Click "Request Indexing"
 - [ ] Wait for Google to process
 - [ ] Repeat for key sections (#projects, #about, #contact)
@@ -184,7 +184,7 @@ Search for `G-YOUR_GA_TRACKING_ID` and replace with actual ID
 - [ ] Start a technical blog (10x ranking potential!)
 - [ ] Write project case studies
 - [ ] Document your learning journey
-- [ ] Share MERN stack insights
+- [ ] Share Python & Django insights
 
 ### Build Backlinks
 
@@ -212,7 +212,7 @@ Search for `G-YOUR_GA_TRACKING_ID` and replace with actual ID
 
 **High Priority** (easier to rank):
 
-- MERN stack developer
+- Python & Django developer
 - React developer portfolio
 - Node.js portfolio
 - Full stack developer
@@ -220,7 +220,7 @@ Search for `G-YOUR_GA_TRACKING_ID` and replace with actual ID
 
 **Medium Priority** (moderate difficulty):
 
-- MERN stack best practices
+- Python & Django best practices
 - React design patterns
 - Express.js tutorials
 - MongoDB optimization
@@ -228,7 +228,7 @@ Search for `G-YOUR_GA_TRACKING_ID` and replace with actual ID
 **Long-tail Keywords** (easier, specific):
 
 - React e-commerce tutorial
-- MERN stack authentication
+- Django authentication
 - Node.js REST API
 - MongoDB schema design
 

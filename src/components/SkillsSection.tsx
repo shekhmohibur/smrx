@@ -5,16 +5,16 @@ import { SectionHeading } from "./SectionHeading";
 
 export const SkillsSection = () => {
   const skills = [
-    { name: "React", icon: <Cpu /> },
-    { name: "Node.js", icon: <Terminal /> },
-    { name: "Express", icon: <Layers /> },
-    { name: "MongoDB", icon: <Layers /> },
-    { name: "Tailwind", icon: <Cpu /> },
-    { name: "Framer Motion", icon: <Cpu /> },
-    { name: "Vite", icon: <Terminal /> },
-    { name: "Git", icon: <Github /> },
-    { name: "DaisyUI", icon: <Layers /> },
-    { name: "Animate.css", icon: <Cpu /> },
+    { name: "Python", icon: <Terminal /> },
+    { name: "Django", icon: <Layers /> },
+    { name: "PostgreSQL", icon: <Cpu /> },
+    { name: "Flask", icon: <Code2 /> },
+    { name: "JavaScript", icon: <Code2 /> },
+    { name: "HTML / CSS", icon: <Layers /> },
+    { name: "Tailwind CSS", icon: <Cpu /> },
+    { name: "FFmpeg", icon: <Terminal /> },
+    { name: "Git & GitHub", icon: <Github /> },
+    { name: "Linux / VPS / Nginx", icon: <Terminal /> },
   ];
 
   return (

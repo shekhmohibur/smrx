@@ -8,7 +8,6 @@ import {
   LivePreviewModal,
   HeroSection,
   AboutSection,
-  VideoResumeSection,
   SkillsSection,
   ProjectsSection,
   GitHubSection,
@@ -81,7 +80,6 @@ export default function App() {
       <main className="relative z-10">
         <HeroSection />
         <AboutSection />
-        <VideoResumeSection />
         <SkillsSection />
         <ProjectsSection onPreview={handlePreview} />
         <GitHubSection repos={repos} />

@@ -10,10 +10,10 @@ interface MetaTagsProps {
 }
 
 export function useMetaTags({
-  title = "Shekh Mohibur Rahman - MERN Stack Developer",
-  description = "Frontend-focused MERN stack developer. Explore my portfolio featuring React, Node.js, Express, MongoDB projects.",
+  title = "Shekh Mohibur Rahman - Founder & CEO, Piccoit",
+  description = "Founder & CEO of Piccoit. Building web applications with Python, Django & PostgreSQL.",
   image = "https://avatars.githubusercontent.com/u/119482264?s=400",
-  url = "https://mohibur.trivora.top",
+  url = "https://smrx.vercel.app",
   type = "website",
   author = "Shekh Mohibur Rahman",
 }: MetaTagsProps) {

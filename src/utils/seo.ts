@@ -1,9 +1,9 @@
 export const SEO_CONFIG = {
   site: {
-    url: "https://mohibur.trivora.top",
-    title: "Shekh Mohibur Rahman - MERN Stack Developer",
+    url: "https://smrx.vercel.app",
+    title: "Shekh Mohibur Rahman - Founder & CEO, Piccoit | Python & Django Developer",
     description:
-      "Frontend-focused MERN stack developer. Explore my portfolio featuring React, Node.js, Express, MongoDB projects. Available for new opportunities.",
+      "Founder & CEO of Piccoit, building web applications with Python, Django and PostgreSQL. Explore my products: Talk2Air, Temp Mail, IT Inventory and Clipmaker.",
     image:
       "https://avatars.githubusercontent.com/u/119482264?s=400&u=528b8a3ab360e942989b48ebb5c448eabb6657ac&v=4",
     twitterHandle: "@mdmohibur_",
@@ -15,35 +15,39 @@ export const SEO_CONFIG = {
   },
 
   keywords: [
-    "MERN stack developer",
-    "React developer",
-    "Node.js developer",
+    "Python developer",
+    "Django developer",
+    "Founder Piccoit",
     "full stack developer",
-    "frontend developer",
+    "PostgreSQL",
+    "Flask",
     "web development",
     "JavaScript",
-    "TypeScript",
-    "Express.js",
-    "MongoDB",
+    "Tailwind CSS",
     "portfolio",
   ],
 
   schemas: {
     person: {
       "@type": "Person",
-      "@id": "https://mohibur.trivora.top/#person",
+      "@id": "https://smrx.vercel.app/#person",
       name: "Shekh Mohibur Rahman",
-      url: "https://mohibur.trivora.top/",
-      jobTitle: "MERN Stack Developer",
+      url: "https://smrx.vercel.app/",
+      jobTitle: "Founder & CEO, Piccoit",
       email: "mohibur.rahman2003@gmail.com",
       telephone: "+8801849314613",
+      worksFor: {
+        "@type": "Organization",
+        name: "Piccoit",
+        url: "https://piccoit.com",
+      },
     },
 
     organization: {
       "@type": "Organization",
-      name: "Shekh Mohibur Rahman",
-      url: "https://mohibur.trivora.top/",
-      logo: "https://avatars.githubusercontent.com/u/119482264?s=400",
+      name: "Piccoit",
+      url: "https://piccoit.com",
+      logo: "https://piccoit.com/media/site/Piccoit_logo.webp",
       sameAs: [
         "https://github.com/shekhmohibur",
         "https://facebook.com/mdmohib01",

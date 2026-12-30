@@ -56,7 +56,7 @@
 ```bash
 # Add your domain in Google Search Console
 # 1. Go to https://search.google.com/search-console
-# 2. Add property "https://mohibur.trivora.top/"
+# 2. Add property "https://smrx.vercel.app/"
 # 3. Verify ownership (DNS or HTML file)
 # 4. Submit sitemap.xml
 # 5. Request indexing for main pages
@@ -67,7 +67,7 @@
 Creating a technical blog with SEO-optimized posts would significantly help:
 
 - Write about your projects and technologies used
-- Target keywords like "MERN stack tutorial", "React tips", etc.
+- Target keywords like "Django tutorial", "React tips", etc.
 - Each post = new indexed page = more ranking opportunities
 
 ### 3. **Add Image Alt Text**
@@ -92,7 +92,7 @@ Update your components to include descriptive alt attributes:
 
 - Create detailed project case studies
 - Document your learning journey
-- Share insights on MERN stack development
+- Share insights on Python & Django development
 - Write comparison articles (React vs Vue, etc.)
 
 ### 6. **Social Signals**

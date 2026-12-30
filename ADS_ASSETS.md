@@ -5,7 +5,7 @@ Use these copy options when filling the "Headline" and "Description" fields in t
 ## Headlines (30 char max)
 
 ```
-Hire a MERN Expert
+Hire a Python & Django Expert
 React & Node.js Dev
 Bangladesh Web Dev
 Modern Portfolio Site
@@ -15,7 +15,7 @@ Fast Responsive UX
 Professional Web Design
 Build Your Dream Site
 Full‑Stack React Dev
-MERN Stack Specialist
+Python & Django Specialist
 Responsive SPA Creator
 SEO‑Friendly Websites
 Affordable Web Solutions
@@ -25,14 +25,14 @@ Get Online Today
 ## Long Headline (90 char max)
 
 ```
-Experienced MERN Stack Developer – React, Node.js & MongoDB for custom web projects
+Experienced Python & Django Developer – React, Node.js & MongoDB for custom web projects
 ```
 
 ## Descriptions (90 char max)
 
 ```
 I build fast, responsive, SEO‑friendly websites and apps tailored to your needs.
-Hire a pro MERN developer from Bangladesh; remote work & clear communication.
+Hire a pro Python & Django developer from Bangladesh; remote work & clear communication.
 Need a portfolio or e‑commerce site? I deliver high‑quality, modern web solutions.
 Contact me for a free quote on React/Node.js projects. Let's build something great.
 Get your business online with a custom web app built using industry best practices.

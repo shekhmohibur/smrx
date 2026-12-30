@@ -8,7 +8,7 @@ Your portfolio has been comprehensively optimized for Google rankings. This docu
 
 ### 1. **Enhanced Meta Tags**
 
-- Compelling title: "Shekh Mohibur Rahman - MERN Stack Developer & Frontend Expert"
+- Compelling title: "Shekh Mohibur Rahman - Python & Django Developer, Founder & CEO of Piccoit"
 - Keyword-rich description (160 chars)
 - OpenGraph and Twitter Card tags for social sharing
 - Mobile-friendly viewport settings
@@ -65,7 +65,7 @@ Implemented comprehensive JSON-LD schemas:
 
 1. Go to https://search.google.com/search-console
 2. Click "Add property"
-3. Enter: `https://mohibur.trivora.top/`
+3. Enter: `https://smrx.vercel.app/`
 4. Verify ownership (DNS or HTML file method)
 5. Once verified, submit `sitemap.xml`
 
@@ -87,7 +87,7 @@ Implemented comprehensive JSON-LD schemas:
 
 In Google Search Console:
 
-1. Paste this URL: `https://mohibur.trivora.top/`
+1. Paste this URL: `https://smrx.vercel.app/`
 2. Click "Inspect URL"
 3. Click "Request Indexing"
 4. Repeat for key pages (add #projects, #about, etc.)

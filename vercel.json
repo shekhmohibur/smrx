@@ -71,7 +71,7 @@
   "redirects": [
     {
       "source": "/resume",
-      "destination": "https://mohibur.trivora.top/smr-cv.pdf",
+      "destination": "/smr-cv.pdf",
       "permanent": true
     }
   ]

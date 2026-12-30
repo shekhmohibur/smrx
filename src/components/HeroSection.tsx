@@ -21,12 +21,21 @@ export const HeroSection = () => {
           Shekh <span className="text-gradient">Mohibur</span> Rahman
         </h1>
         <p className="text-lg md:text-2xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-          A frontend-focused MERN Stack developer crafting smooth,
-          high-performance digital experiences.
+          Founder &amp; CEO of{" "}
+          <a
+            href="https://piccoit.com"
+            target="_blank"
+            rel="noreferrer"
+            className="text-emerald-400 hover:underline"
+          >
+            Piccoit
+          </a>
+          , building reliable web applications with Python, Django &amp;
+          PostgreSQL.
         </p>
         <div className="flex flex-wrap justify-center gap-4 pt-4">
           <a
-            href="https://mohibur.trivora.top/smr-cv.pdf"
+            href="/smr-cv.pdf"
             download="smr-cv.pdf"
             className="px-8 py-3 bg-emerald-500 text-neutral-950 font-bold rounded-full hover:bg-emerald-400 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-emerald-500/20"
           >
