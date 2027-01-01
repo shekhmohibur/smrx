@@ -26,7 +26,7 @@
     <!-- Primary SEO -->
     <meta
       name="description"
-      content="Shekh Mohibur Rahman is the Founder & CEO of Piccoit, building web applications with Python, Django and PostgreSQL. Explore a 3D world of my products — Talk2Air, IT Inventory, Clipmaker and Free Online Tools — plus a client shop. Try a tool on this page."
+      content="Shekh Mohibur Rahman is the Founder & CEO of Piccoit, building web applications with Python, Django and PostgreSQL. Four live products — Talk2Air, IT Inventory, Clipmaker and Free Online Tools — plus a client shop. Try a tool on this page."
     />
     <meta
       name="keywords"
@@ -71,7 +71,7 @@
     />
     <meta
       property="og:description"
-      content="Founder & CEO of Piccoit. Explore a 3D world of four live products — Talk2Air, IT Inventory, Clipmaker and Free Online Tools. Try a tool on this page."
+      content="Founder & CEO of Piccoit. Four live products — Talk2Air, IT Inventory, Clipmaker and Free Online Tools. Try a tool on this page."
     />
     <meta
       property="og:image"
@@ -89,7 +89,7 @@
     />
     <meta
       name="twitter:description"
-      content="Founder & CEO of Piccoit. Explore a 3D world of four live products. Try a tool on this page."
+      content="Founder & CEO of Piccoit. Four live products, one client shop. Try a tool on this page."
     />
     <meta
       name="twitter:image"
@@ -99,7 +99,7 @@
     <!-- Favicon & theme -->
     <link rel="icon" type="image/webp" href="/assets/logo.webp" />
     <link rel="apple-touch-icon" href="/assets/logo.webp" />
-    <meta name="theme-color" content="#fbf8f4" />
+    <meta name="theme-color" content="#1b1035" />
 
     <!-- Performance & Preload -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -108,15 +108,6 @@
       href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Three.js (pinned 0.160.0) for the 3D world -->
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"
-        }
-      }
-    </script>
 
     <link rel="stylesheet" href="/styles.css" />
 
@@ -213,6 +204,14 @@
     <meta name="generator" content="Static HTML" />
   </head>
   <body>
+    <!-- Animated aurora background — glass cards float over this -->
+    <div class="aurora" aria-hidden="true">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+      <span class="blob b4"></span>
+    </div>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- ============ HEADER ============ -->
@@ -224,7 +223,6 @@
         </a>
 
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="#world">3D World</a>
           <a href="#work">Work</a>
           <a href="#try">Try a tool</a>
           <a href="#services">Services</a>
@@ -261,7 +259,6 @@
     <!-- Mobile menu -->
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <nav aria-label="Mobile navigation">
-        <a href="#world">3D World</a>
         <a href="#work">Work</a>
         <a href="#try">Try a tool</a>
         <a href="#services">Services</a>
@@ -276,80 +273,79 @@
     </div>
 
     <main id="main">
-      <!-- ============ 3D WORLD HERO ============ -->
-      <section class="world" id="world" aria-label="Explore my work in 3D">
-        <div class="world-stage" id="worldStage">
-          <canvas id="worldCanvas" aria-label="A small 3D island with five buildings — one for each of my products. Drag to look around, tap a building to open it."></canvas>
+      <!-- ============ HERO ============ -->
+      <section class="hero" aria-label="Introduction">
+        <div class="wrap">
+          <div class="hero-panel glass reveal">
+            <div class="hero-copy">
+              <p class="eyebrow">
+                <span class="live-dot" aria-hidden="true"></span>
+                Founder &amp; CEO — Piccoit · Gazipur, Bangladesh
+              </p>
 
-          <div class="world-overlay">
-            <p class="eyebrow reveal">
-              <span class="live-dot" aria-hidden="true"></span>
-              Founder &amp; CEO — Piccoit · Gazipur, Bangladesh
-            </p>
+              <h1 class="hero-title">
+                I build websites &amp; web apps that
+                <span class="accent">actually work.</span>
+              </h1>
 
-            <h1 class="hero-title reveal">
-              I build websites &amp; web apps that
-              <span class="accent">actually work.</span>
-            </h1>
+              <p class="hero-lede">
+                Four products live right now. One client shop taking orders.
+                Scroll down and try one — the work speaks for itself.
+              </p>
 
-            <p class="hero-lede reveal">
-              This is my workshop, in 3D. Four products live right now. One
-              client shop taking orders. Drag the island around, tap a
-              building — and walk inside the work.
-            </p>
+              <div class="hero-actions">
+                <a href="#work" class="btn btn-primary">
+                  See the live products ↓
+                </a>
+                <a
+                  href="https://wa.me/8801849314613?text=Hi%20Shekh%2C%20I%20need%20a%20website%20for%20my%20business."
+                  target="_blank"
+                  rel="noreferrer"
+                  class="btn btn-whatsapp"
+                >
+                  WhatsApp me →
+                </a>
+              </div>
 
-            <div class="hero-actions reveal">
-              <a href="#work" class="btn btn-primary">
-                See the live products ↓
-              </a>
-              <a
-                href="https://wa.me/8801849314613?text=Hi%20Shekh%2C%20I%20need%20a%20website%20for%20my%20business."
-                target="_blank"
-                rel="noreferrer"
-                class="btn btn-whatsapp"
-              >
-                WhatsApp me →
-              </a>
+              <dl class="hero-stats">
+                <div class="stat">
+                  <dd><span class="count" data-count="4">0</span></dd>
+                  <dt>Live products</dt>
+                </div>
+                <div class="stat">
+                  <dd><span class="count" data-count="13">0</span></dd>
+                  <dt>Free tools</dt>
+                </div>
+                <div class="stat">
+                  <dd><span class="count" data-count="1">0</span></dd>
+                  <dt>Client shop live</dt>
+                </div>
+                <div class="stat">
+                  <dd><span class="count" data-count="0">0</span></dd>
+                  <dt>Sign-up needed</dt>
+                </div>
+              </dl>
             </div>
 
-            <dl class="hero-stats reveal">
-              <div class="stat">
-                <dd><span class="count" data-count="4">0</span></dd>
-                <dt>Live products</dt>
+            <div class="hero-visual">
+              <div class="photo-card glass">
+                <img
+                  src="/assets/photo.jpg"
+                  alt="Shekh Mohibur Rahman"
+                  width="1024"
+                  height="1024"
+                  fetchpriority="high"
+                />
+                <div class="photo-chip chip-top">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  Available for new projects
+                </div>
+                <div class="photo-chip chip-bottom">
+                  <strong>Shekh Mohibur Rahman</strong>
+                  <span>Founder &amp; CEO, Piccoit</span>
+                </div>
               </div>
-              <div class="stat">
-                <dd><span class="count" data-count="13">0</span></dd>
-                <dt>Free tools</dt>
-              </div>
-              <div class="stat">
-                <dd><span class="count" data-count="1">0</span></dd>
-                <dt>Client shop live</dt>
-              </div>
-              <div class="stat">
-                <dd><span class="count" data-count="0">0</span></dd>
-                <dt>Sign-up needed</dt>
-              </div>
-            </dl>
-          </div>
-
-          <div class="world-hud">
-            <p class="world-hint" id="worldHint">🖱️ Drag to look around · Tap a building to open it · Scroll to zoom</p>
-            <div class="world-chips" role="group" aria-label="Jump to a building">
-              <button type="button" data-place="talk2air">🎙️ Talk2Air</button>
-              <button type="button" data-place="itinventory">💻 IT Inventory</button>
-              <button type="button" data-place="clipmaker">🎬 Clipmaker</button>
-              <button type="button" data-place="tools">🧰 Free Tools</button>
-              <button type="button" data-place="madestore">🛍️ Made Store</button>
-              <button type="button" data-place="reset" class="chip-reset">↺ Reset view</button>
             </div>
-          </div>
-
-          <div class="world-fallback" id="worldFallback" hidden>
-            <p>
-              Your browser can&rsquo;t show the 3D world — no problem, the
-              work is all below. Every product is live and clickable.
-            </p>
-            <a href="#work" class="btn btn-primary">See the live products ↓</a>
           </div>
         </div>
       </section>
@@ -863,18 +859,8 @@
       </div>
     </footer>
 
-    <!-- ============ CASE STUDY MODAL (3D world) ============ -->
-    <div class="modal" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
-      <div class="modal-backdrop" id="caseModalBackdrop"></div>
-      <div class="modal-card">
-        <button type="button" class="modal-close" id="caseModalClose" aria-label="Close">✕</button>
-        <div class="modal-body" id="caseModalBody"></div>
-      </div>
-    </div>
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="/main.js" defer></script>
-    <script type="module" src="/world.js"></script>
   </body>
 </html>

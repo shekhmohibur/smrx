@@ -6,11 +6,11 @@
     <title>Thank You - Shekh Mohibur Rahman</title>
     <meta name="robots" content="noindex" />
     <link rel="icon" type="image/webp" href="/assets/logo.webp" />
-    <meta name="theme-color" content="#0d0d0c" />
+    <meta name="theme-color" content="#1b1035" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -37,21 +37,27 @@
         padding: 140px 0 80px;
       }
       .thanks-box {
-        border: 2px solid var(--ink);
-        background: var(--surface);
-        box-shadow: 10px 10px 0 var(--lime);
+        background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+        -webkit-backdrop-filter: blur(18px) saturate(150%);
+        backdrop-filter: blur(18px) saturate(150%);
+        border: 1px solid rgba(255,255,255,0.22);
+        border-radius: 28px;
+        box-shadow: 0 20px 50px rgba(2,0,20,0.45), inset 0 1px 0 rgba(255,255,255,0.18);
         padding: 48px;
         max-width: 560px;
       }
       .thanks-box h1 {
         margin: 0;
+        font-family: "Sora", sans-serif;
         font-size: clamp(36px, 6vw, 56px);
         line-height: 1;
         letter-spacing: -0.03em;
-        text-transform: uppercase;
       }
       .thanks-box h1 span {
-        color: var(--lime);
+        background: linear-gradient(90deg, #a78bfa, #38bdf8);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
       }
       .thanks-box p {
         margin: 24px 0 32px;
@@ -72,7 +78,7 @@
           SMR<span class="brand-dot">©</span>
         </a>
         <div class="header-right">
-          <a href="/" class="btn btn-lime btn-small">Back home ↑</a>
+          <a href="/" class="btn btn-primary btn-small">Back home ↑</a>
         </div>
       </div>
     </header>
@@ -85,7 +91,7 @@
             Thank you for getting in touch! Your message has been sent
             successfully. I&rsquo;ll be in touch as soon as possible.
           </p>
-          <a href="/" class="btn btn-lime">Return to homepage ↑</a>
+          <a href="/" class="btn btn-primary">Return to homepage ↑</a>
         </div>
       </div>
     </main>
