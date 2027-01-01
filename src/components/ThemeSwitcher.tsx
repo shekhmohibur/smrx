@@ -8,7 +8,6 @@ export const ThemeSwitcher = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const root = window.document.documentElement;
     const savedTheme = localStorage.getItem("theme") as
       | "light"
       | "dark"
@@ -40,7 +39,7 @@ export const ThemeSwitcher = () => {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="glass p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center justify-center"
+        className="p-2 rounded-full border border-line hover:border-ink transition-colors flex items-center justify-center"
         aria-label="Toggle theme"
       >
         {theme === "light" ? (
@@ -56,14 +55,14 @@ export const ThemeSwitcher = () => {
         {isOpen && (
           <>
             <div
-              className="fixed inset-0 z-90"
+              className="fixed inset-0 z-40"
               onClick={() => setIsOpen(false)}
             />
             <motion.div
-              initial={{ opacity: 0, y: 10, scale: 0.95 }}
+              initial={{ opacity: 0, y: 8, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.95 }}
-              className="absolute top-full right-0 mt-2 glass-dark p-1 rounded-xl min-w-30 z-100 shadow-xl"
+              exit={{ opacity: 0, y: 8, scale: 0.97 }}
+              className="absolute top-full right-0 mt-2 rounded-xl border border-line bg-card p-1 min-w-32 z-50 shadow-xl"
             >
               {themes.map((t) => (
                 <button
@@ -75,8 +74,8 @@ export const ThemeSwitcher = () => {
                   className={cn(
                     "w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs capitalize transition-colors",
                     theme === t.name
-                      ? "bg-emerald-500 text-neutral-950 font-bold"
-                      : "hover:bg-black/5 dark:hover:bg-white/10 text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100",
+                      ? "bg-ink text-paper font-semibold"
+                      : "text-faint hover:text-ink hover:bg-muted",
                   )}
                 >
                   {t.icon} {t.name}

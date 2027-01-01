@@ -1,5 +1,6 @@
+import type { FC } from "react";
 import { motion } from "motion/react";
-import { Github, ExternalLink, Globe } from "lucide-react";
+import { ArrowUpRight, Github, MonitorPlay } from "lucide-react";
 import { projects } from "../data/projectsData";
 import { SectionHeading } from "./SectionHeading";
 
@@ -7,96 +8,157 @@ interface ProjectsProps {
   onPreview: (url: string, title: string) => void;
 }
 
+const products = projects.filter((p) => !p.client && !p.legacy);
+const clientWork = projects.filter((p) => p.client);
+const earlierWork = projects.filter((p) => p.legacy);
+
+type Project = (typeof projects)[number];
+
+interface ProductCardProps {
+  project: Project;
+  index: number;
+  onPreview: (url: string, title: string) => void;
+}
+
+const ProductCard: FC<ProductCardProps> = ({
+  project,
+  index,
+  onPreview,
+}) => {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: (index % 2) * 0.1 }}
+      className="group flex flex-col rounded-2xl border border-line bg-card p-7 md:p-8 transition-colors hover:border-accent/60"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <span
+          className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 font-display text-2xl text-accent"
+          aria-hidden="true"
+        >
+          {project.title.charAt(0)}
+        </span>
+        {project.client && (
+          <span className="rounded-full border border-accent/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-accent whitespace-nowrap">
+            Client project
+          </span>
+        )}
+      </div>
+
+      <h3 className="mt-6 font-display text-2xl leading-tight">
+        {project.title}
+      </h3>
+      <p className="mt-3 text-faint leading-relaxed flex-1">
+        {project.description}
+      </p>
+
+      <ul className="mt-6 flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <li
+            key={tag}
+            className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-faint"
+          >
+            {tag}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-7 flex items-center gap-5 border-t border-line pt-5">
+        <a
+          href={project.demoUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline underline-offset-4"
+        >
+          Visit site <ArrowUpRight size={15} />
+        </a>
+        <button
+          onClick={() => onPreview(project.demoUrl, project.title)}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-faint hover:text-ink transition-colors"
+        >
+          <MonitorPlay size={15} /> Live preview
+        </button>
+      </div>
+    </motion.article>
+  );
+};
+
 export const ProjectsSection = ({ onPreview }: ProjectsProps) => {
   return (
-    <section
-      id="projects"
-      className="py-24 px-6 max-w-7xl mx-auto"
-      data-aos="fade-up"
-    >
-      <SectionHeading title="Featured Projects" subtitle="Recent Work" />
+    <section id="projects" className="py-20 md:py-28 px-6 max-w-6xl mx-auto">
+      <SectionHeading title="Featured projects" subtitle="Selected work" />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {projects.map((project, index) => (
-          <motion.div
+      <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-faint mb-6">
+        Products
+      </h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {products.map((project, index) => (
+          <ProductCard
             key={project.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.15 }}
-            className="glass rounded-3xl overflow-hidden group border-neutral-500/10"
-            data-aos={project.aos}
-          >
-            {/* Image */}
-            <div className="aspect-video bg-neutral-500/10 overflow-hidden relative">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-500"
-                referrerPolicy="no-referrer"
-              />
-
-              <div className="absolute inset-0 bg-linear-to-t from-[hsl(var(--background))] via-transparent to-transparent" />
-
-              {/* Tags */}
-              <div className="absolute bottom-6 left-6 flex gap-2">
-                {project.tags.map((tag, i) => (
-                  <span
-                    key={i}
-                    className={`glass px-2 py-1 rounded text-[10px] font-bold uppercase tracking-widest text-${tag.color}-500`}
-                  >
-                    {tag.name}
-                  </span>
-                ))}
-              </div>
-
-              {/* Hover Button */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <button
-                  onClick={() => onPreview(project.demoUrl, project.title)}
-                  className={`px-6 py-2 bg-${project.accent}-500 text-neutral-950 font-bold rounded-full flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-all shadow-lg shadow-${project.accent}-500/20`}
-                >
-                  <Globe size={18} /> Live Demo
-                </button>
-              </div>
-            </div>
-
-            {/* Content */}
-            <div className="p-8 space-y-4">
-              <div className="flex justify-between items-start">
-                <div className="flex flex-wrap items-center gap-3">
-                  <h3 className="text-2xl font-bold">{project.title}</h3>
-                  {project.client && (
-                    <span className="glass px-2 py-1 rounded text-[10px] font-bold uppercase tracking-widest text-amber-500 whitespace-nowrap">
-                      Client Project
-                    </span>
-                  )}
-                </div>
-                <div className="flex gap-3">
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      className={`text-neutral-500 hover:text-${project.accent}-500 transition-colors`}
-                    >
-                      <Github size={20} />
-                    </a>
-                  )}
-                  <a
-                    href={project.demoUrl}
-                    className={`text-neutral-500 hover:text-${project.accent}-500 transition-colors`}
-                  >
-                    <ExternalLink size={20} />
-                  </a>
-                </div>
-              </div>
-
-              <p className="text-neutral-500 leading-relaxed">
-                {project.description}
-              </p>
-            </div>
-          </motion.div>
+            project={project}
+            index={index}
+            onPreview={onPreview}
+          />
         ))}
       </div>
+
+      <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-faint mt-16 mb-6">
+        Client work
+      </h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {clientWork.map((project, index) => (
+          <ProductCard
+            key={project.id}
+            project={project}
+            index={index}
+            onPreview={onPreview}
+          />
+        ))}
+      </div>
+
+      <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-faint mt-16 mb-2">
+        Earlier work
+      </h3>
+      <p className="text-sm text-faint mb-6">
+        Practice projects from when I was learning — kept here for the record.
+      </p>
+      <ul className="divide-y divide-[var(--line)] border-t border-b border-line">
+        {earlierWork.map((project) => (
+          <li key={project.id} className="py-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h4 className="font-display text-xl">{project.title}</h4>
+              <span className="flex items-center gap-4 text-sm">
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-faint hover:text-ink transition-colors"
+                  >
+                    <Github size={15} /> Code
+                  </a>
+                )}
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-accent hover:underline underline-offset-4"
+                >
+                  Visit <ArrowUpRight size={15} />
+                </a>
+              </span>
+            </div>
+            <p className="mt-1.5 text-faint leading-relaxed max-w-2xl">
+              {project.description}
+            </p>
+            <p className="mt-2 font-mono text-xs text-faint">
+              {project.tags.join(" · ")}
+            </p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 };

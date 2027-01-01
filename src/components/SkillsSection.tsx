@@ -1,51 +1,51 @@
-import React from "react";
 import { motion } from "motion/react";
-import { Cpu, Terminal, Layers, Code2, Github } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
-export const SkillsSection = () => {
-  const skills = [
-    { name: "Python", icon: <Terminal /> },
-    { name: "Django", icon: <Layers /> },
-    { name: "PostgreSQL", icon: <Cpu /> },
-    { name: "Flask", icon: <Code2 /> },
-    { name: "JavaScript", icon: <Code2 /> },
-    { name: "HTML / CSS", icon: <Layers /> },
-    { name: "Tailwind CSS", icon: <Cpu /> },
-    { name: "FFmpeg", icon: <Terminal /> },
-    { name: "Git & GitHub", icon: <Github /> },
-    { name: "Linux / VPS / Nginx", icon: <Terminal /> },
-  ];
+const GROUPS = [
+  {
+    title: "Backend & Data",
+    skills: ["Python", "Django", "PostgreSQL", "Flask"],
+  },
+  {
+    title: "Frontend",
+    skills: ["JavaScript", "HTML / CSS", "Tailwind CSS"],
+  },
+  {
+    title: "Media & Infrastructure",
+    skills: ["FFmpeg", "Git & GitHub", "Linux / VPS / Nginx"],
+  },
+];
 
+export const SkillsSection = () => {
   return (
-    <section
-      id="skills"
-      className="py-24 px-6 max-w-7xl mx-auto"
-      data-aos="fade-up"
-    >
-      <SectionHeading title="Tech Stack" subtitle="Tools & Technologies" />
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-        {skills.map((skill, i) => (
+    <section id="skills" className="py-20 md:py-28 px-6 max-w-6xl mx-auto">
+      <SectionHeading title="Tech stack" subtitle="Tools & technologies" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+        {GROUPS.map((group, gi) => (
           <motion.div
-            key={skill.name}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            key={group.title}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.05 }}
-            whileHover={{
-              y: -5,
-              backgroundColor: "rgba(16, 185, 129, 0.1)",
-            }}
-            className="glass p-6 rounded-2xl flex flex-col items-center gap-4 text-center group transition-all"
-            data-aos="flip-left"
-            data-aos-delay={i * 50}
+            transition={{ delay: gi * 0.08 }}
           >
-            <div className="text-neutral-500 group-hover:text-emerald-500 transition-colors">
-              {React.cloneElement(skill.icon as React.ReactElement, {
-                size: 32,
-              })}
-            </div>
-            <span className="text-sm font-medium">{skill.name}</span>
+            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-accent mb-5">
+              {group.title}
+            </h3>
+            <ul className="divide-y divide-[var(--line)] border-t border-b border-line">
+              {group.skills.map((skill) => (
+                <li
+                  key={skill}
+                  className="flex items-center gap-3 py-3.5 text-lg font-medium"
+                >
+                  <span
+                    className="inline-block h-1.5 w-1.5 rounded-full bg-accent shrink-0"
+                    aria-hidden="true"
+                  />
+                  {skill}
+                </li>
+              ))}
+            </ul>
           </motion.div>
         ))}
       </div>

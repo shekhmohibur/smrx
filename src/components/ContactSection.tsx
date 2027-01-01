@@ -12,6 +12,39 @@ import {
 import { SectionHeading } from "./SectionHeading";
 import { trackFormSubmission, trackEvent } from "../utils/analytics";
 
+const CONTACT_ROWS = [
+  {
+    label: "Email",
+    href: "mailto:mohibur.rahman2003@gmail.com",
+    text: "mohibur.rahman2003@gmail.com",
+    icon: <Mail size={18} />,
+  },
+  {
+    label: "Phone / WhatsApp",
+    href: "tel:+8801849314613",
+    text: "+8801849314613",
+    icon: <Phone size={18} />,
+  },
+  {
+    label: "WhatsApp direct",
+    href: "https://wa.me/8801849314613",
+    text: "Chat on WhatsApp",
+    icon: <MessageCircle size={18} />,
+  },
+  {
+    label: "Facebook",
+    href: "https://facebook.com/mdmohib01",
+    text: "fb.com/mdmohib01",
+    icon: <Facebook size={18} />,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/shekhmohibur",
+    text: "github.com/shekhmohibur",
+    icon: <Github size={18} />,
+  },
+];
+
 export const ContactSection = () => {
   const [contactForm, setContactForm] = useState({
     name: "",
@@ -68,121 +101,60 @@ export const ContactSection = () => {
     }
   };
 
+  const inputClass =
+    "w-full bg-transparent border border-line rounded-lg px-4 py-3 focus:outline-none focus:border-accent transition-colors placeholder:text-faint/60";
+
   return (
-    <section
-      id="contact"
-      className="py-24 px-6 max-w-7xl mx-auto"
-      data-aos="fade-up"
-    >
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        <div className="space-y-8" data-aos="fade-right">
+    <section id="contact" className="py-20 md:py-28 px-6 max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+        <div>
           <SectionHeading
-            title="Let's Build Something Great"
+            title="Let's build something great"
             subtitle="Contact"
           />
-          <p className="text-xl text-neutral-500 leading-relaxed">
-            I'm currently looking for new opportunities. Whether you have a
-            question or just want to say hi, I'll try my best to get back to
-            you!
+          <p className="text-lg text-faint leading-relaxed -mt-4 mb-8">
+            I&rsquo;m currently looking for new opportunities. Whether you
+            have a question or just want to say hi, I&rsquo;ll try my best to
+            get back to you!
           </p>
-          <div className="space-y-4">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-emerald-500">
-                <Mail size={20} />
-              </div>
-              <div>
-                <div className="text-xs text-neutral-500 uppercase tracking-widest">
-                  Email
-                </div>
+          <ul className="divide-y divide-[var(--line)] border-t border-b border-line">
+            {CONTACT_ROWS.map((row) => (
+              <li key={row.label}>
                 <a
-                  href="mailto:mohibur.rahman2003@gmail.com"
-                  className="font-bold hover:text-emerald-500 transition-colors"
+                  href={row.href}
+                  target={row.href.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    row.href.startsWith("http") ? "noreferrer" : undefined
+                  }
+                  className="group flex items-center gap-4 py-4"
                 >
-                  mohibur.rahman2003@gmail.com
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line text-accent">
+                    {row.icon}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.15em] text-faint">
+                      {row.label}
+                    </span>
+                    <span className="block truncate font-semibold group-hover:text-accent transition-colors">
+                      {row.text}
+                    </span>
+                  </span>
                 </a>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-blue-500">
-                <Phone size={20} />
-              </div>
-              <div>
-                <div className="text-xs text-neutral-500 uppercase tracking-widest">
-                  Phone / WhatsApp
-                </div>
-                <a
-                  href="tel:+8801849314613"
-                  className="font-bold hover:text-blue-500 transition-colors"
-                >
-                  +8801849314613
-                </a>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-green-500">
-                <MessageCircle size={20} />
-              </div>
-              <div>
-                <div className="text-xs text-neutral-500 uppercase tracking-widest">
-                  WhatsApp Direct
-                </div>
-                <a
-                  href="https://wa.me/8801849314613"
-                  target="_blank"
-                  className="font-bold hover:text-green-500 transition-colors"
-                >
-                  Chat on WhatsApp
-                </a>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-blue-600">
-                <Facebook size={20} />
-              </div>
-              <div>
-                <div className="text-xs text-neutral-500 uppercase tracking-widest">
-                  Facebook
-                </div>
-                <a
-                  href="https://facebook.com/mdmohib01"
-                  target="_blank"
-                  className="font-bold hover:text-blue-600 transition-colors"
-                >
-                  fb.com/mdmohib01
-                </a>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-cyan-500">
-                <Github size={20} />
-              </div>
-              <div>
-                <div className="text-xs text-neutral-500 uppercase tracking-widest">
-                  GitHub
-                </div>
-                <a
-                  href="https://github.com/shekhmohibur"
-                  target="_blank"
-                  className="font-bold hover:text-cyan-500 transition-colors"
-                >
-                  github.com/shekhmohibur
-                </a>
-              </div>
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <motion.form
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           onSubmit={handleContactSubmit}
-          className="glass p-8 md:p-12 rounded-3xl space-y-6 border-neutral-500/10"
-          data-aos="fade-left"
+          className="rounded-2xl border border-line bg-card p-7 md:p-9 space-y-5 self-start"
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="space-y-2">
-              <label className="text-xs font-mono text-neutral-500 uppercase tracking-widest">
+              <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-faint">
                 Name
               </label>
               <input
@@ -192,12 +164,12 @@ export const ContactSection = () => {
                 onChange={(e) =>
                   setContactForm({ ...contactForm, name: e.target.value })
                 }
-                className="w-full bg-neutral-500/5 border border-neutral-500/10 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500 transition-colors"
+                className={inputClass}
                 placeholder="John Doe"
               />
             </div>
             <div className="space-y-2">
-              <label className="text-xs font-mono text-neutral-500 uppercase tracking-widest">
+              <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-faint">
                 Email
               </label>
               <input
@@ -207,13 +179,13 @@ export const ContactSection = () => {
                 onChange={(e) =>
                   setContactForm({ ...contactForm, email: e.target.value })
                 }
-                className="w-full bg-neutral-500/5 border border-neutral-500/10 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500 transition-colors"
+                className={inputClass}
                 placeholder="john@example.com"
               />
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-mono text-neutral-500 uppercase tracking-widest">
+            <label className="font-mono text-[11px] uppercase tracking-[0.15em] text-faint">
               Message
             </label>
             <textarea
@@ -223,18 +195,18 @@ export const ContactSection = () => {
               onChange={(e) =>
                 setContactForm({ ...contactForm, message: e.target.value })
               }
-              className="w-full bg-neutral-500/5 border border-neutral-500/10 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500 transition-colors resize-none"
+              className={`${inputClass} resize-none`}
               placeholder="Tell me about your project..."
             />
           </div>
           <button
             type="submit"
-            className="w-full py-4 bg-emerald-500 text-neutral-950 font-bold rounded-xl hover:bg-emerald-400 transition-all flex items-center justify-center gap-2 group shadow-lg shadow-emerald-500/20"
+            className="w-full py-3.5 bg-ink text-paper font-semibold rounded-full hover:opacity-85 transition-opacity flex items-center justify-center gap-2 group"
           >
             Send Message{" "}
             <Send
-              size={18}
-              className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+              size={17}
+              className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
             />
           </button>
         </motion.form>
