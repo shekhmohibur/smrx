@@ -97,19 +97,21 @@
     />
 
     <!-- Favicon & theme -->
-    <link rel="icon" type="image/x-icon" href="/src/assets/logo.webp" />
-    <link rel="apple-touch-icon" href="/src/assets/logo.webp" />
-    <meta name="theme-color" content="#0ea5a4" />
+    <link rel="icon" type="image/webp" href="/assets/logo.webp" />
+    <link rel="apple-touch-icon" href="/assets/logo.webp" />
+    <meta name="theme-color" content="#0d0d0c" />
 
     <!-- Performance & Preload -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="preconnect" href="https://api.github.com" />
     <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
+
+    <link rel="stylesheet" href="/styles.css" />
 
     <!-- Structured data (JSON-LD) -->
     <script type="application/ld+json">
@@ -201,10 +203,544 @@
     <!-- Additional meta tags for SEO -->
     <meta name="date" content="2027-01-01" />
     <meta name="revisit-after" content="7 days" />
-    <meta name="generator" content="React + Vite" />
+    <meta name="generator" content="Static HTML" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============ HEADER ============ -->
+    <header class="site-header" id="top">
+      <div class="wrap header-inner">
+        <a href="#top" class="brand" aria-label="Shekh Mohibur Rahman — home">
+          SMR<span class="brand-dot">©</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#skills">Stack</a>
+          <a href="#projects">Work</a>
+          <a href="#github">GitHub</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-right">
+          <span class="availability">
+            <span class="dot" aria-hidden="true"></span>
+            Available for work
+          </span>
+          <a
+            class="btn btn-lime btn-small"
+            href="https://github.com/shekhmohibur"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub ↗
+          </a>
+          <button
+            class="menu-btn"
+            id="menuBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Stack</a>
+        <a href="#projects">Work</a>
+        <a href="#github">GitHub</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <a href="/smr-cv.pdf" download="smr-cv.pdf">Download CV ↓</a>
+        <span>Gazipur, Dhaka — Bangladesh</span>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow reveal">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            Founder &amp; CEO — Piccoit · Gazipur, Bangladesh
+          </p>
+
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <h1 class="hero-name reveal">
+                <span class="line">Shekh</span>
+                <span class="line">Mohibur</span>
+                <span class="line line-accent">Rahman<span class="hero-period">.</span></span>
+              </h1>
+
+              <p class="hero-lede reveal">
+                I build reliable web applications with
+                <strong> Python, Django &amp; PostgreSQL</strong> — four
+                products live, from anonymous chat to enterprise inventory.
+              </p>
+
+              <div class="hero-actions reveal">
+                <a href="#projects" class="btn btn-lime">
+                  See the work ↓
+                </a>
+                <a href="/smr-cv.pdf" download="smr-cv.pdf" class="btn btn-ghost">
+                  Download CV ↓
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-photo reveal">
+              <div class="photo-frame">
+                <img
+                  src="https://avatars.githubusercontent.com/u/119482264?s=400&u=528b8a3ab360e942989b48ebb5c448eabb6657ac&v=4"
+                  alt="Shekh Mohibur Rahman"
+                  width="400"
+                  height="400"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="photo-tag">FOUNDER &amp; CEO — PICCOIT</span>
+              </div>
+            </div>
+          </div>
+
+          <dl class="hero-stats reveal">
+            <div class="stat">
+              <dt>Live products</dt>
+              <dd>04</dd>
+            </div>
+            <div class="stat">
+              <dt>Client project</dt>
+              <dd>01</dd>
+            </div>
+            <div class="stat">
+              <dt>Diploma in Engineering</dt>
+              <dd>2024</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ MARQUEE ============ -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Python ✦ Django ✦ PostgreSQL ✦ Flask ✦ JavaScript ✦ Piccoit ✦ Talk2Air ✦ Clipmaker ✦&nbsp;</span>
+          <span>Python ✦ Django ✦ PostgreSQL ✦ Flask ✦ JavaScript ✦ Piccoit ✦ Talk2Air ✦ Clipmaker ✦&nbsp;</span>
+        </div>
+      </div>
+
+      <!-- ============ ABOUT ============ -->
+      <section id="about" class="section">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <span class="section-no">01</span>
+            <h2>About me</h2>
+            <span class="section-tag">The journey</span>
+          </header>
+
+          <div class="about-grid">
+            <div class="about-copy reveal">
+              <p>
+                I&rsquo;m the Founder &amp; CEO of
+                <a href="https://piccoit.com" target="_blank" rel="noreferrer">Piccoit</a>,
+                a software company based in Gazipur, Dhaka, Bangladesh. I hold
+                a Diploma in Engineering from Rangpur Polytechnic Institute
+                (2024, CGPA 3.53). My passion lies in bridging the gap between
+                design and technology.
+              </p>
+              <p>
+                I specialize in building responsive, accessible, and reliable
+                web applications with Python, Django and PostgreSQL — from
+                anonymous chat to enterprise inventory systems. I believe that
+                every interaction should be meaningful and every pixel should
+                have a purpose.
+              </p>
+            </div>
+
+            <dl class="facts reveal">
+              <div class="fact">
+                <dt>Based in</dt>
+                <dd>Gazipur, Dhaka, Bangladesh</dd>
+              </div>
+              <div class="fact">
+                <dt>Company</dt>
+                <dd>Piccoit — Founder &amp; CEO</dd>
+              </div>
+              <div class="fact">
+                <dt>Education</dt>
+                <dd>Diploma in Engineering, Rangpur Polytechnic Institute (2024, CGPA 3.53)</dd>
+              </div>
+              <div class="fact">
+                <dt>Stack</dt>
+                <dd>Python · Django · PostgreSQL</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STACK ============ -->
+      <section id="skills" class="section">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <span class="section-no">02</span>
+            <h2>Tech stack</h2>
+            <span class="section-tag">Tools &amp; technologies</span>
+          </header>
+
+          <div class="skill-grid">
+            <div class="skill-block reveal">
+              <h3>Backend &amp; Data</h3>
+              <ul>
+                <li>Python</li>
+                <li>Django</li>
+                <li>PostgreSQL</li>
+                <li>Flask</li>
+              </ul>
+            </div>
+            <div class="skill-block reveal">
+              <h3>Frontend</h3>
+              <ul>
+                <li>JavaScript</li>
+                <li>HTML / CSS</li>
+                <li>Tailwind CSS</li>
+              </ul>
+            </div>
+            <div class="skill-block reveal">
+              <h3>Media &amp; Infrastructure</h3>
+              <ul>
+                <li>FFmpeg</li>
+                <li>Git &amp; GitHub</li>
+                <li>Linux / VPS / Nginx</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WORK ============ -->
+      <section id="projects" class="section">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <span class="section-no">03</span>
+            <h2>Selected work</h2>
+            <span class="section-tag">Products · Client · Earlier</span>
+          </header>
+
+          <h3 class="group-label reveal">Products</h3>
+          <div class="work-list">
+            <article class="work-row reveal">
+              <span class="work-no">01</span>
+              <div class="work-main">
+                <h4>Talk2Air</h4>
+                <p>Anonymous voice &amp; text chat — talk to strangers around the world by voice or text, with country and interest filters, and earn points while you chat.</p>
+                <ul class="tags">
+                  <li>Python</li>
+                  <li>Django</li>
+                  <li>PostgreSQL</li>
+                </ul>
+              </div>
+              <div class="work-actions">
+                <a href="https://talk.piccoit.com/" target="_blank" rel="noreferrer" class="btn btn-lime btn-small">Visit site ↗</a>
+                <button type="button" class="btn btn-ghost btn-small" data-preview="https://talk.piccoit.com/" data-title="Talk2Air">Live preview ▣</button>
+              </div>
+            </article>
+
+            <article class="work-row reveal">
+              <span class="work-no">02</span>
+              <div class="work-main">
+                <h4>IT Inventory</h4>
+                <p>Enterprise IT inventory system — assets, assignments, procurement, gate passes and disposal, with a full audit trail and role-based access.</p>
+                <ul class="tags">
+                  <li>Python</li>
+                  <li>Django</li>
+                  <li>PostgreSQL</li>
+                </ul>
+              </div>
+              <div class="work-actions">
+                <a href="https://it.piccoit.com/" target="_blank" rel="noreferrer" class="btn btn-lime btn-small">Visit site ↗</a>
+                <button type="button" class="btn btn-ghost btn-small" data-preview="https://it.piccoit.com/" data-title="IT Inventory">Live preview ▣</button>
+              </div>
+            </article>
+
+            <article class="work-row reveal">
+              <span class="work-no">03</span>
+              <div class="work-main">
+                <h4>Clipmaker by Piccoit</h4>
+                <p>Turns long videos into short vertical clips with word-by-word karaoke subtitles — transcription and rendering fully offline, no paid APIs.</p>
+                <ul class="tags">
+                  <li>Python</li>
+                  <li>Flask</li>
+                  <li>FFmpeg</li>
+                </ul>
+              </div>
+              <div class="work-actions">
+                <a href="https://clip.piccoit.com/" target="_blank" rel="noreferrer" class="btn btn-lime btn-small">Visit site ↗</a>
+                <button type="button" class="btn btn-ghost btn-small" data-preview="https://clip.piccoit.com/" data-title="Clipmaker by Piccoit">Live preview ▣</button>
+              </div>
+            </article>
+
+            <article class="work-row reveal">
+              <span class="work-no">04</span>
+              <div class="work-main">
+                <h4>Free Online Tools</h4>
+                <p>13 free tools that run entirely in your browser — QR code generator, image compressor, background remover, unit converter, CGPA calculator and more. No sign-up, no uploads.</p>
+                <ul class="tags">
+                  <li>JavaScript</li>
+                  <li>HTML / CSS</li>
+                  <li>Tailwind CSS</li>
+                </ul>
+              </div>
+              <div class="work-actions">
+                <a href="https://tools.piccoit.com/" target="_blank" rel="noreferrer" class="btn btn-lime btn-small">Visit site ↗</a>
+                <button type="button" class="btn btn-ghost btn-small" data-preview="https://tools.piccoit.com/" data-title="Free Online Tools">Live preview ▣</button>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="group-label reveal">Client work</h3>
+          <div class="work-list">
+            <article class="work-row reveal">
+              <span class="work-no">05</span>
+              <div class="work-main">
+                <h4>Made Store 2.0 <span class="client-tag">Client project</span></h4>
+                <p>Women&rsquo;s clothing e-commerce shop in Rangpur, Bangladesh — built for a client: product catalogue, EN/Bangla toggle, winter offers and WhatsApp ordering.</p>
+                <ul class="tags">
+                  <li>Python</li>
+                  <li>Django</li>
+                  <li>PostgreSQL</li>
+                </ul>
+              </div>
+              <div class="work-actions">
+                <a href="https://madestore.top/" target="_blank" rel="noreferrer" class="btn btn-lime btn-small">Visit site ↗</a>
+                <button type="button" class="btn btn-ghost btn-small" data-preview="https://madestore.top/" data-title="Made Store 2.0">Live preview ▣</button>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="group-label reveal">Earlier work</h3>
+          <p class="group-note reveal">Practice projects from when I was learning — kept here for the record.</p>
+          <ul class="earlier-list">
+            <li class="earlier-row reveal">
+              <div>
+                <h4>Portfolio V2</h4>
+                <p>A highly animated portfolio website built with React, Framer Motion, and Tailwind CSS. Focused on performance and visual storytelling.</p>
+                <p class="earlier-tags">React · Motion</p>
+              </div>
+              <div class="earlier-links">
+                <a href="https://github.com/shekhmohibur/smrxv2" target="_blank" rel="noreferrer">Code ↗</a>
+                <a href="https://smrxv2.vercel.app" target="_blank" rel="noreferrer">Visit ↗</a>
+              </div>
+            </li>
+            <li class="earlier-row reveal">
+              <div>
+                <h4>CredLance</h4>
+                <p>a platform for bids, freelancing, and project management.</p>
+                <p class="earlier-tags">React · Auth</p>
+              </div>
+              <div class="earlier-links">
+                <a href="https://github.com/shekhmohibur/CredLance" target="_blank" rel="noreferrer">Code ↗</a>
+                <a href="https://credlance.vercel.app/" target="_blank" rel="noreferrer">Visit ↗</a>
+              </div>
+            </li>
+            <li class="earlier-row reveal">
+              <div>
+                <h4>CareerCode</h4>
+                <p>A comprehensive job portal platform for job seekers and employers to connect, post jobs, apply, and manage applications.</p>
+                <p class="earlier-tags">React · Firebase · Tailwind CSS · Vite</p>
+              </div>
+              <div class="earlier-links">
+                <a href="https://github.com/shekhmohibur/career-code-client" target="_blank" rel="noreferrer">Code ↗</a>
+                <a href="https://careercodev1.vercel.app" target="_blank" rel="noreferrer">Visit ↗</a>
+              </div>
+            </li>
+            <li class="earlier-row reveal">
+              <div>
+                <h4>ZapShift</h4>
+                <p>A modern ride-sharing and last-mile delivery platform connecting riders, merchants, and drivers for quick and reliable transportation services.</p>
+                <p class="earlier-tags">React · Tailwind CSS · Vite · React Router · DaisyUI</p>
+              </div>
+              <div class="earlier-links">
+                <a href="https://github.com/shekhmohibur/zap-shift-client" target="_blank" rel="noreferrer">Code ↗</a>
+                <a href="https://zapshiftv1.vercel.app" target="_blank" rel="noreferrer">Visit ↗</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ GITHUB ============ -->
+      <section id="github" class="section">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <span class="section-no">04</span>
+            <h2>GitHub activity</h2>
+            <span class="section-tag">Open source</span>
+          </header>
+
+          <div class="github-panel reveal">
+            <div class="github-head">
+              <div class="github-id">
+                <img
+                  src="https://avatars.githubusercontent.com/u/119482264?s=80"
+                  alt="Shekh Mohibur Rahman on GitHub"
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+                <div>
+                  <h3>shekhmohibur</h3>
+                  <p>github.com/shekhmohibur</p>
+                </div>
+              </div>
+              <a
+                href="https://github.com/shekhmohibur"
+                target="_blank"
+                rel="noreferrer"
+                class="btn btn-ghost btn-small"
+              >
+                Follow on GitHub ↗
+              </a>
+            </div>
+            <ul class="repo-list" id="repoList">
+              <li class="repo-loading">Loading repositories…</li>
+            </ul>
+            <p class="repo-fallback" id="repoFallback" hidden>
+              Recent repositories couldn&rsquo;t be loaded right now — see them
+              all on
+              <a href="https://github.com/shekhmohibur?tab=repositories" target="_blank" rel="noreferrer">GitHub</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section id="contact" class="section">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <span class="section-no">05</span>
+            <h2>Contact</h2>
+            <span class="section-tag">Say hello</span>
+          </header>
+
+          <h3 class="contact-big reveal">Let&rsquo;s build<br />something great<span class="hero-period">.</span></h3>
+
+          <div class="contact-grid">
+            <div class="reveal">
+              <p class="contact-intro">
+                I&rsquo;m currently looking for new opportunities. Whether you
+                have a question or just want to say hi, I&rsquo;ll try my best
+                to get back to you!
+              </p>
+              <ul class="contact-rows">
+                <li>
+                  <a href="mailto:mohibur.rahman2003@gmail.com">
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">mohibur.rahman2003@gmail.com</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="tel:+8801849314613">
+                    <span class="contact-label">Phone / WhatsApp</span>
+                    <span class="contact-value">+8801849314613</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://wa.me/8801849314613" target="_blank" rel="noreferrer">
+                    <span class="contact-label">WhatsApp direct</span>
+                    <span class="contact-value">Chat on WhatsApp ↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://facebook.com/mdmohib01" target="_blank" rel="noreferrer">
+                    <span class="contact-label">Facebook</span>
+                    <span class="contact-value">fb.com/mdmohib01 ↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://x.com/mdmohibur_" target="_blank" rel="noreferrer">
+                    <span class="contact-label">X / Twitter</span>
+                    <span class="contact-value">x.com/mdmohibur_ ↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.linkedin.com/in/shekhmohiburrahman/" target="_blank" rel="noreferrer">
+                    <span class="contact-label">LinkedIn</span>
+                    <span class="contact-value">in/shekhmohiburrahman ↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/shekhmohibur" target="_blank" rel="noreferrer">
+                    <span class="contact-label">GitHub</span>
+                    <span class="contact-value">github.com/shekhmohibur ↗</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <form id="contactForm" class="contact-form reveal" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="cfName">Name</label>
+                  <input id="cfName" name="name" type="text" required placeholder="John Doe" autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="cfEmail">Email</label>
+                  <input id="cfEmail" name="email" type="email" required placeholder="john@example.com" autocomplete="email" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="cfMessage">Message</label>
+                <textarea id="cfMessage" name="message" required rows="5" placeholder="Tell me about your project..."></textarea>
+              </div>
+              <p class="form-status" id="formStatus" role="status" hidden></p>
+              <button type="submit" class="btn btn-lime btn-block" id="formSubmit">
+                Send Message →
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <a href="#top" class="footer-word" aria-label="Back to top">SMR©</a>
+        <div class="footer-bottom">
+          <p>Shekh Mohibur Rahman · © 2027 · Founder &amp; CEO, Piccoit — Gazipur, Dhaka, Bangladesh</p>
+          <div class="footer-links">
+            <a href="https://github.com/shekhmohibur" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://facebook.com/mdmohib01" target="_blank" rel="noreferrer">Facebook</a>
+            <a href="mailto:mohibur.rahman2003@gmail.com">Email</a>
+            <a href="#top">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============ LIVE PREVIEW MODAL ============ -->
+    <div class="modal" id="previewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-box">
+        <div class="modal-bar">
+          <span class="modal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="modal-title" id="previewTitle">Live Preview</span>
+          <button type="button" class="modal-close" data-close aria-label="Close preview">✕</button>
+        </div>
+        <iframe id="previewFrame" src="about:blank" title="Live preview" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="/main.js" defer></script>
   </body>
 </html>

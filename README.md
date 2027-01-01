@@ -1,12 +1,27 @@
-<div align="center">
-  <img width="900" alt="SMR" src="https://avatars.githubusercontent.com/u/119482264?s=400&u=528b8a3ab360e942989b48ebb5c448eabb6657ac&v=4" />
-</div>
-
 # SMR — Portfolio
 
 Live site: https://smrx.vercel.app/
 
-Hi — I'm Shekh Mohibur Rahman, Founder & CEO of Piccoit. This repository contains my personal portfolio, built with Vite + React/TypeScript, showcasing my products — Talk2Air, IT Inventory, Clipmaker and Free Online Tools by Piccoit — plus Made Store 2.0, a client project, selected earlier work and contact links.
+Hi — I'm Shekh Mohibur Rahman, Founder & CEO of Piccoit. This repository
+contains my personal portfolio, showcasing my products — Talk2Air, IT
+Inventory, Clipmaker and Free Online Tools by Piccoit — plus Made Store 2.0,
+a client project, selected earlier work and contact links.
+
+## Architecture
+
+Plain static site — hand-written HTML + CSS + vanilla JavaScript. No
+framework, no build step, no node_modules. Vercel serves the repo root
+directly (`buildCommand` is a no-op echo, `outputDirectory` is `.`).
+
+- `index.html` — the whole site, with SEO meta, Open Graph and JSON-LD
+- `styles.css` — all styling (bold dark grid: near-black, electric lime,
+  hard 2px borders, Space Grotesk + IBM Plex Mono)
+- `main.js` — mobile menu, scroll reveal, GitHub repo fetch, live preview
+  modal, EmailJS contact form
+- `thank-you.html` — shown after the contact form sends
+- `assets/logo.webp` — favicon / site mark
+- `smr-cv.pdf` — CV download (`/resume` redirects here)
+- `sitemap.xml`, `sitemap-projects.xml`, `robots.txt` — SEO files
 
 ## Quick Links
 
@@ -14,47 +29,27 @@ Hi — I'm Shekh Mohibur Rahman, Founder & CEO of Piccoit. This repository conta
 - GitHub: https://github.com/shekhmohibur
 - X: https://x.com/mdmohibur_
 
-## Features
+## Local preview
 
-- Lightweight Vite + React/TypeScript frontend
-- SEO-optimized `index.html` with Open Graph, Twitter Cards and JSON-LD
-- Ready for Vercel deployment (CI/CD friendly)
+No build needed — serve the folder with any static server:
 
-## Local Development
+```bash
+python3 -m http.server 8000
+```
 
-Prerequisites: Node.js (LTS) and npm or yarn
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the dev server
-
-   ```bash
-   npm run dev
-   ```
-
-3. Build for production
-
-   ```bash
-   npm run build
-   npm run preview
-   ```
+Then open http://localhost:8000/
 
 ## Deployment
 
-I deploy this site to Vercel. To deploy your own copy, connect the repository to Vercel and set the framework to `Vite` (if prompted).
+The site deploys to Vercel. Connect the repository to Vercel with no
+framework preset; every push to `main` auto-deploys.
 
 ## SEO Notes
 
-- The site includes meta tags (`description`, `canonical`, `robots`), Open Graph and Twitter meta, and JSON-LD person/website data.
-- Recommended: add `sitemap.xml` and `robots.txt`, and verify the site in Google Search Console.
-
-## Contributing
-
-This is my personal portfolio; contributions are welcome as pull requests for minor fixes or updates. For substantial changes, please open an issue first.
+- The site includes meta tags (`description`, `canonical`, `robots`), Open
+  Graph and Twitter meta, and JSON-LD person/website data.
+- `sitemap.xml` and `robots.txt` are at the site root; verify the site in
+  Google Search Console.
 
 ## Contact
 
