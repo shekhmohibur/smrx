@@ -6,7 +6,7 @@
 
 Live site: https://smrx.vercel.app/
 
-Hi — I'm Shekh Mohibur Rahman, Founder & CEO of Piccoit. This repository contains my personal portfolio, built with Vite + React/TypeScript, showcasing my products — Talk2Air, Temp Mail, IT Inventory and Clipmaker by Piccoit — plus selected earlier work and contact links.
+Hi — I'm Shekh Mohibur Rahman, Founder & CEO of Piccoit. This repository contains my personal portfolio, built with Vite + React/TypeScript, showcasing my products — Talk2Air, IT Inventory, Clipmaker and Free Online Tools by Piccoit — plus Made Store 2.0, a client project, selected earlier work and contact links.
 
 ## Quick Links
 

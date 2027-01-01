@@ -3,7 +3,7 @@ export const SEO_CONFIG = {
     url: "https://smrx.vercel.app",
     title: "Shekh Mohibur Rahman - Founder & CEO, Piccoit | Python & Django Developer",
     description:
-      "Founder & CEO of Piccoit, building web applications with Python, Django and PostgreSQL. Explore my products: Talk2Air, Temp Mail, IT Inventory and Clipmaker.",
+      "Founder & CEO of Piccoit, building web applications with Python, Django and PostgreSQL. Explore my products: Talk2Air, IT Inventory, Clipmaker and Free Online Tools.",
     image:
       "https://avatars.githubusercontent.com/u/119482264?s=400&u=528b8a3ab360e942989b48ebb5c448eabb6657ac&v=4",
     twitterHandle: "@mdmohibur_",
@@ -47,7 +47,7 @@ export const SEO_CONFIG = {
       "@type": "Organization",
       name: "Piccoit",
       url: "https://piccoit.com",
-      logo: "https://piccoit.com/media/site/Piccoit_logo.webp",
+      logo: "https://piccoit.com/static/landing/img/piccoit-icon-180.png",
       sameAs: [
         "https://github.com/shekhmohibur",
         "https://facebook.com/mdmohib01",

@@ -9,9 +9,6 @@ React developer
 JavaScript developer
 frontend developer
 full stack developer
-Node.js developer
-Express.js developer
-MongoDB expert
 UI/UX developer
 portfolio website developer
 personal website design
@@ -45,7 +42,6 @@ seo friendly web developer
 blog web developer
 online store developer
 shekh mohibur rahman
-react native developer (if offering mobile)
 ```
 
 > **Locations and languages**

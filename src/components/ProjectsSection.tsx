@@ -64,14 +64,23 @@ export const ProjectsSection = ({ onPreview }: ProjectsProps) => {
             {/* Content */}
             <div className="p-8 space-y-4">
               <div className="flex justify-between items-start">
-                <h3 className="text-2xl font-bold">{project.title}</h3>
+                <div className="flex flex-wrap items-center gap-3">
+                  <h3 className="text-2xl font-bold">{project.title}</h3>
+                  {project.client && (
+                    <span className="glass px-2 py-1 rounded text-[10px] font-bold uppercase tracking-widest text-amber-500 whitespace-nowrap">
+                      Client Project
+                    </span>
+                  )}
+                </div>
                 <div className="flex gap-3">
-                  <a
-                    href={project.githubUrl}
-                    className={`text-neutral-500 hover:text-${project.accent}-500 transition-colors`}
-                  >
-                    <Github size={20} />
-                  </a>
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      className={`text-neutral-500 hover:text-${project.accent}-500 transition-colors`}
+                    >
+                      <Github size={20} />
+                    </a>
+                  )}
                   <a
                     href={project.demoUrl}
                     className={`text-neutral-500 hover:text-${project.accent}-500 transition-colors`}
