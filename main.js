@@ -1,5 +1,5 @@
 /* SMR Portfolio — static site, vanilla JS.
-   Mobile menu, scroll reveal, GitHub repos, live preview modal,
+   Mobile menu, scroll reveal, count-up stats, live QR demo,
    EmailJS contact form. No frameworks. */
 (function () {
   "use strict";
@@ -26,6 +26,12 @@
     });
   });
 
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && mobileMenu.classList.contains("open")) {
+      setMenu(false);
+    }
+  });
+
   /* ---------- Scroll reveal ---------- */
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
@@ -49,122 +55,159 @@
     });
   }
 
-  /* ---------- GitHub repos ---------- */
-  var repoList = document.getElementById("repoList");
-  var repoFallback = document.getElementById("repoFallback");
-
-  function showFallback() {
-    repoList.innerHTML = "";
-    repoFallback.hidden = false;
-  }
-
-  fetch("https://api.github.com/users/shekhmohibur/repos?per_page=100")
-    .then(function (res) {
-      if (!res.ok) throw new Error("GitHub API " + res.status);
-      return res.json();
-    })
-    .then(function (data) {
-      if (!Array.isArray(data) || data.length === 0) {
-        showFallback();
-        return;
-      }
-      var repos = data
-        .sort(function (a, b) {
-          return new Date(b.updated_at) - new Date(a.updated_at);
-        })
-        .slice(0, 6);
-
-      repoList.innerHTML = "";
-      repos.forEach(function (repo) {
-        var li = document.createElement("li");
-        var a = document.createElement("a");
-        a.href = repo.html_url;
-        a.target = "_blank";
-        a.rel = "noreferrer";
-
-        var left = document.createElement("span");
-        var name = document.createElement("span");
-        name.className = "repo-name";
-        name.textContent = repo.name;
-        left.appendChild(name);
-        if (repo.description) {
-          var desc = document.createElement("span");
-          desc.className = "repo-desc";
-          desc.textContent = repo.description;
-          left.appendChild(desc);
-        }
-
-        var meta = document.createElement("span");
-        meta.className = "repo-meta";
-        if (repo.language) {
-          var lang = document.createElement("span");
-          lang.textContent = repo.language;
-          meta.appendChild(lang);
-        }
-        var stars = document.createElement("span");
-        stars.textContent = "★ " + repo.stargazers_count;
-        meta.appendChild(stars);
-        var forks = document.createElement("span");
-        forks.textContent = "⑂ " + repo.forks_count;
-        meta.appendChild(forks);
-
-        a.appendChild(left);
-        a.appendChild(meta);
-        li.appendChild(a);
-        repoList.appendChild(li);
-      });
-    })
-    .catch(function () {
-      showFallback();
-    });
-
-  /* ---------- Live preview modal ---------- */
-  var modal = document.getElementById("previewModal");
-  var frame = document.getElementById("previewFrame");
-  var previewTitle = document.getElementById("previewTitle");
-  var lastFocus = null;
-
-  function openPreview(url, title) {
-    lastFocus = document.activeElement;
-    previewTitle.textContent = title + " — Live Preview";
-    frame.src = url;
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    modal.querySelector(".modal-close").focus();
-  }
-
-  function closePreview() {
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    frame.src = "about:blank";
-    document.body.style.overflow = "";
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
-  document.querySelectorAll("[data-preview]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      openPreview(btn.getAttribute("data-preview"), btn.getAttribute("data-title"));
-    });
-  });
-
-  modal.querySelectorAll("[data-close]").forEach(function (el) {
-    el.addEventListener("click", closePreview);
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      if (modal.classList.contains("open")) closePreview();
-      if (mobileMenu.classList.contains("open")) setMenu(false);
+  /* ---------- Count-up stats ---------- */
+  var counters = document.querySelectorAll(".count");
+  function runCounter(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (isNaN(target)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.textContent = String(target);
+      return;
     }
+    var start = null;
+    var duration = 1100;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (p < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window) {
+    var cObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            runCounter(entry.target);
+            cObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+    counters.forEach(function (el) {
+      cObserver.observe(el);
+    });
+  } else {
+    counters.forEach(runCounter);
+  }
+
+  /* ---------- Live QR demo (one of the 13 free tools) ---------- */
+  var qrInput = document.getElementById("qrInput");
+  var qrGenerate = document.getElementById("qrGenerate");
+  var qrDownload = document.getElementById("qrDownload");
+  var qrBox = document.getElementById("qrBox");
+  var qrStatus = document.getElementById("qrStatus");
+  var qrLibReady = typeof window.QRCode !== "undefined";
+  var qrTimer = null;
+
+  function setStatus(message, isLink) {
+    qrStatus.innerHTML = "";
+    if (!message) return;
+    if (isLink) {
+      var a = document.createElement("a");
+      a.href = "https://tools.piccoit.com/tools/qr-code-generator.html";
+      a.target = "_blank";
+      a.rel = "noreferrer";
+      a.textContent = message;
+      qrStatus.appendChild(a);
+    } else {
+      qrStatus.textContent = message;
+    }
+  }
+
+  function makeQR() {
+    var text = qrInput.value.trim();
+    if (!text) {
+      qrBox.innerHTML = '<p class="qr-empty">Type something first — a link, a name, anything.</p>';
+      qrDownload.disabled = true;
+      setStatus("");
+      return;
+    }
+    if (!qrLibReady) {
+      setStatus("Could not load the QR tool here — use the full tool instead: ", false);
+      var a = document.createElement("a");
+      a.href = "https://tools.piccoit.com/tools/qr-code-generator.html";
+      a.target = "_blank";
+      a.rel = "noreferrer";
+      a.textContent = "Open the QR Code Generator ↗";
+      qrStatus.appendChild(a);
+      return;
+    }
+    qrBox.innerHTML = "";
+    try {
+      // eslint-disable-next-line no-new
+      new window.QRCode(qrBox, {
+        text: text,
+        width: 200,
+        height: 200,
+        colorDark: "#1c1a17",
+        colorLight: "#ffffff",
+        correctLevel: window.QRCode.CorrectLevel.M
+      });
+    } catch (err) {
+      qrBox.innerHTML = '<p class="qr-empty">That text is too long for a QR code — try something shorter.</p>';
+      qrDownload.disabled = true;
+      return;
+    }
+    var done = document.createElement("p");
+    done.className = "qr-done";
+    done.textContent = "✓ Done — scan it with your phone camera.";
+    qrBox.appendChild(done);
+    qrDownload.disabled = false;
+    setStatus("Made with the same tool as on tools.piccoit.com — free, no sign-up.");
+    if (window.gtag) {
+      window.gtag("event", "qr_generated", { event_category: "engagement" });
+    }
+  }
+
+  function downloadQR() {
+    var canvas = qrBox.querySelector("canvas");
+    var img = qrBox.querySelector("img");
+    var dataUrl = null;
+    if (canvas) {
+      try {
+        dataUrl = canvas.toDataURL("image/png");
+      } catch (err) {
+        dataUrl = null;
+      }
+    }
+    if (!dataUrl && img) dataUrl = img.src;
+    if (!dataUrl) return;
+    var a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = "qr-code.png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  qrGenerate.addEventListener("click", makeQR);
+  qrDownload.addEventListener("click", downloadQR);
+  qrInput.addEventListener("input", function () {
+    window.clearTimeout(qrTimer);
+    qrTimer = window.setTimeout(makeQR, 450);
   });
+  // Generate the default QR once the page (and the QR library) is ready.
+  function initQR() {
+    qrLibReady = typeof window.QRCode !== "undefined";
+    makeQR();
+  }
+  if (document.readyState === "complete") {
+    initQR();
+  } else {
+    window.addEventListener("load", initQR);
+    window.setTimeout(initQR, 2500);
+  }
 
   /* ---------- Contact form (EmailJS) ---------- */
   var form = document.getElementById("contactForm");
   var statusEl = document.getElementById("formStatus");
   var submitBtn = document.getElementById("formSubmit");
 
-  function setStatus(message, isError) {
+  function setFormStatus(message, isError) {
     statusEl.textContent = message;
     statusEl.classList.toggle("error", !!isError);
     statusEl.hidden = false;
@@ -182,11 +225,11 @@
     var message = document.getElementById("cfMessage").value.trim();
 
     if (!name || !email || !message) {
-      setStatus("Please fill in your name, email and message.", true);
+      setFormStatus("Please fill in your name, email and message.", true);
       return;
     }
     if (!window.emailjs) {
-      setStatus(
+      setFormStatus(
         "The mail service could not be reached. Please email mohibur.rahman2003@gmail.com directly.",
         true
       );
@@ -201,20 +244,20 @@
       .send("smrxMail", "template_9psctrt", {
         name: name,
         email: email,
-        message: message,
+        message: message
       })
       .then(function () {
         if (window.gtag) {
           window.gtag("event", "contact_message_sent", {
             event_category: "engagement",
-            event_label: "contact_form",
+            event_label: "contact_form"
           });
         }
         window.location.href = "/thank-you.html";
       })
       .catch(function (err) {
         if (window.console) console.error("EmailJS error:", err);
-        setStatus(
+        setFormStatus(
           "Something went wrong. Please try again or email mohibur.rahman2003@gmail.com directly.",
           true
         );

@@ -7,7 +7,7 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://avatars.githubusercontent.com/u/119482264?s=400&amp;u=528b8a3ab360e942989b48ebb5c448eabb6657ac&amp;v=4</image:loc>
+      <image:loc>https://smrx.vercel.app/assets/photo.jpg</image:loc>
       <image:title>Shekh Mohibur Rahman</image:title>
       <image:caption>Python &amp; Django Developer Portfolio</image:caption>
     </image:image>
@@ -15,31 +15,31 @@
 
   <!-- Section anchors for better indexing -->
   <url>
-    <loc>https://smrx.vercel.app/#about</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://smrx.vercel.app/#skills</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://smrx.vercel.app/#projects</loc>
+    <loc>https://smrx.vercel.app/#work</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>bi-weekly</changefreq>
     <priority>0.95</priority>
   </url>
 
   <url>
-    <loc>https://smrx.vercel.app/#github</loc>
+    <loc>https://smrx.vercel.app/#try</loc>
     <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://smrx.vercel.app/#services</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://smrx.vercel.app/#about</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
 
   <url>
